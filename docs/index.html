@@ -8,8 +8,10 @@
 <meta name="keywords" content="Audio-Visual Learning, Self-Supervised Learning, Masked Autoencoders, Contrastive Learning">
 <meta property="og:title" content="CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment">
 <meta property="og:type" content="website">
-<meta property="og:image" content="./static/images/page1.webp">
-<link rel="icon" href="/favicon.svg">
+<link rel="canonical" href="https://edsonroteia.github.io/cav-mae-sync/">
+<meta property="og:url" content="https://edsonroteia.github.io/cav-mae-sync/">
+<meta property="og:image" content="https://edsonroteia.github.io/cav-mae-sync/static/images/page1.webp">
+<link rel="icon" href="https://edsonroteia.github.io/favicon.svg">
 <link rel="preload" href="./static/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./static/css/site.css">
 <script>
@@ -17,40 +19,56 @@
   (() => {
     let t = new URLSearchParams(location.search).get('theme');
     if (!t) try { t = localStorage.getItem('nl-theme'); } catch (e) {}
-    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;
   })();
 </script>
 </head>
 <body>
 <header class="bar">
-  <a class="home" href="/"><img src="/images/profile_pic_bright.jpeg" alt="" width="28" height="28"><span>Edson Araujo</span></a>
+  <a class="home" aria-label="Edson Araujo homepage" href="https://edsonroteia.github.io/"><img src="https://edsonroteia.github.io/images/profile_pic_bright.jpeg" alt="" width="36" height="36"><span>Edson Araujo</span></a>
   <nav class="toc" aria-label="Sections">
     <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#bibtex">BibTeX</a>
   </nav>
-  <button class="theme" type="button" aria-label="Switch light / dark"></button>
+  <button class="theme" type="button" aria-label="Toggle dark mode"></button>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="top">
   <section class="hero">
     <div class="hero__text">
-      <p class="kicker"><span class="v">CVPR 2025</span><span>Representations</span></p>
-      <h1>CAV-MAE Sync<small>Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment</small></h1>
-      <p class="au"><a href="https://www.linkedin.com/in/edsonroteia/" class=me>Edson Araujo</a><sup>1</sup>, <a href="https://people.csail.mit.edu/roudi/">Andrew Rouditchenko</a><sup>2</sup>, <a href="https://yuangongnd.github.io/">Yuan Gong</a><sup>2</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://scholar.google.com/citations?user=WbO7tjYAAAAJ&amp;hl=en">Leonid Karlinsky</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>1,4,5</sup></p>
-      
-      <p class="aff"><span><sup>1</sup>Goethe University Frankfurt</span><span><sup>2</sup>MIT</span><span><sup>3</sup>IBM Research</span><span><sup>4</sup>MIT-IBM Watson AI Lab</span><span><sup>5</sup>Tuebingen AI Center/University of Tuebingen</span></p>
-      <div class="acts"><a href="https://arxiv.org/abs/2505.01237" class="primary" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/pdf/2505.01237" target="_blank" rel="noopener">PDF ↗</a><a href="https://github.com/edsonroteia/cav-mae-sync" target="_blank" rel="noopener">Code ↗</a><a href="./static/images/poster_CVPR_CAVMAESync%20(1).png" target="_blank" rel="noopener">Poster ↗</a><a href="https://news.mit.edu/2025/ai-learns-how-vision-and-sound-are-connected-without-human-intervention-0522" target="_blank" rel="noopener">MIT News ↗</a><a href="#bibtex">BibTeX</a></div>
+      <div class="title">
+        <p class="kicker"><span class="v">CVPR 2025</span><span>Audio-visual learning</span></p>
+        <h1>CAV-MAE Sync<small>Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment</small></h1>
+        <a class="sheet" href="https://arxiv.org/pdf/2505.01237" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1294" decoding="async"><span class="sheet__tag">PDF</span></span></a>
+      </div>
+      <p class="au"><a href="https://www.linkedin.com/in/edsonroteia/" class="me">Edson Araujo</a><sup>1</sup>, <a href="https://people.csail.mit.edu/roudi/">Andrew Rouditchenko</a><sup>2</sup>, <a href="https://yuangongnd.github.io/">Yuan Gong</a><sup>2</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://scholar.google.com/citations?user=WbO7tjYAAAAJ&amp;hl=en">Leonid Karlinsky</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>1,4,5</sup></p>
+      <p class="aff"><span><sup>1</sup>Goethe University Frankfurt</span><span><sup>2</sup>MIT</span><span><sup>3</sup>IBM Research</span><span><sup>4</sup>MIT-IBM Watson AI Lab</span><span><sup>5</sup>Tübingen AI Center/University of Tübingen</span></p>
+      <div class="acts">
+        <a href="https://arxiv.org/abs/2505.01237" class="primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>arXiv</a>
+        <a href="https://arxiv.org/pdf/2505.01237" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z M14 3v6h5 M10 13h5m-5 4h5"/></svg>PDF</a>
+        <a href="https://github.com/edsonroteia/cav-mae-sync" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg>Code</a>
+        <a href="./static/images/poster_CVPR_CAVMAESync%20(1).png" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v13H3z M9 21l3-4 3 4M8 8h8m-8 4h3"/></svg>Poster</a>
+        <a href="https://news.mit.edu/2025/ai-learns-how-vision-and-sound-are-connected-without-human-intervention-0522" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>MIT News</a>
+        <a href="#bibtex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v3q0 3-3 3 3 0 3 3v3a2 2 0 0 0 2 2h2m6-16h2a2 2 0 0 1 2 2v3q0 3 3 3-3 0-3 3v3a2 2 0 0 1-2 2h-2"/></svg>BibTeX</a>
+      </div>
     </div>
-    <a class="sheet" href="https://arxiv.org/pdf/2505.01237" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1294" decoding="async"><span class="sheet__tag">PDF</span></span></a>
+
+    <figure class="glance" id="overview">
+      <h2>How it works</h2>
+      <button class="zoom" type="button" aria-label="Enlarge CAV-MAE Sync method diagram" aria-haspopup="dialog">
+        <span class="fig" data-fig="cavmae"></span>
+        <span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+      </button>
+      <figcaption>We split the audio into short segments and pair each one with its video frame. A contrastive objective teaches the model which sounds belong with which frames.</figcaption>
+    </figure>
   </section>
 
-<section class="sec sec--wide" id="overview"><h2>At a glance</h2><div class="sec__body"><figure class="glance"><div class="fig" data-fig="cavmae" role="img" aria-label="Schematic of the method"></div><figcaption>Audio is cut into segments that line up with individual video frames, so the contrastive loss matches each frame with the sound that goes with it rather than with one clip-level summary.</figcaption></figure></div></section>
 <section class="sec" id="abstract"><h2>Abstract</h2><div class="sec__body"><div class="duo"><div class="prose"><p> Recent advances in audio-visual learning have shown promising results in learning representations across modalities. However, most approaches rely on global audio representations that fail to capture fine-grained temporal correspondences with visual frames. Additionally, existing methods often struggle with conflicting optimization objectives when trying to jointly learn reconstruction and cross-modal alignment. </p>
 <p> In this work, we propose CAV-MAE Sync as a simple yet effective extension of the original CAV-MAE framework for self-supervised audio-visual learning. We address three key challenges: </p>
 <ul> <li>First, we tackle the granularity mismatch between modalities by treating audio as a temporal sequence aligned with video frames, rather than using global representations.</li> <li>Second, we resolve conflicting optimization goals by separating contrastive and reconstruction objectives through dedicated global tokens.</li> <li>Third, we improve spatial localization by introducing learnable register tokens that reduce the semantic load on patch tokens.</li> </ul>
 <p> We evaluate the proposed approach on AudioSet, VGG Sound, and the ADE20K Sound dataset on zero-shot retrieval, classification, and localization tasks demonstrating state-of-the-art performance and outperforming more complex architectures. </p></div><figure class="plate plate--side"><a class="plate__img" href="./static/images/teaser_v8.png" aria-label="Open full size"><img src="./static/images/teaser_v8.webp" alt="Teaser figure" width="1689" height="1624" loading="lazy" decoding="async"></a><figcaption>By representing audio with multiple finer-grained representations aligned with individual video frames, CAV-MAE Sync improves the precision of audio-visual alignment.</figcaption></figure></div></div></section>
 <section class="sec" id="method"><h2>Method</h2><div class="sec__body"><figure class="plate"><a class="plate__img" href="./static/images/method_v6.3.png" aria-label="Open full size"><img src="./static/images/method_v6.3.webp" alt="Method overview" width="2400" height="1028" loading="lazy" decoding="async"></a><figcaption>Our model processes video frames and audio segments in parallel through separate encoders <i>E</i><sub>a</sub> and <i>E</i><sub>v</sub>, with the audio encoder <i>E</i><sub>a</sub> operating on finer temporal granularity to better align with visual frames. Both modalities interact through the Joint Layer <i>L</i> and the Joint Decoder <i>D</i>.</figcaption></figure></div></section>
-<section class="sec" id="results"><h2>Results</h2><div class="sec__body"><h3>Quantitative Results</h3><div class="tbl" tabindex="0" role="region" aria-label="Quantitative Results"><table>
+<section class="sec" id="results"><h2>Results</h2><div class="sec__body"><h3>Zero-shot retrieval</h3><div class="tbl" tabindex="0" role="region" aria-label="Zero-shot retrieval"><table>
   <thead>
     <tr>
       <th rowspan="2">Visual to Audio</th>
@@ -190,19 +208,24 @@
     </tr>
   </tbody>
 </table></div><p class="cap">Zero-shot retrieval results on AudioSet and VGGSound for Visual to Audio (V→A) and Audio to Visual (A→V) tasks. Our model achieves state-of-the-art zero-shot performance across all retrieval metrics (R@1, R@5, R@10) on both datasets, surpassing baselines like ImageBind and AVSiam. Fine-tuned VAB-Encodec scores are provided as an upper bound for comparison.</p></div></section>
-<section class="sec" id="updates"><h2>Updates</h2><div class="sec__body"><p class="note">Webpage under construction. Keep an eye out for updates on <a href="https://github.com/edsonroteia/cav-mae-sync">GitHub</a>!</p></div></section>
 <section class="sec" id="bibtex"><h2>BibTeX</h2><div class="sec__body"><div class="bib"><pre><code>@inproceedings{araujo2025cavmae,
   title={CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment},
   author={Edson Araujo and Andrew Rouditchenko and Yuan Gong and Saurabhchand Bhati and Samuel Thomas and Brian Kingsbury and Leonid Karlinsky and Rogerio Feris and James R. Glass and Hilde Kuehne},
   booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
   year={2025}
-}</code></pre><button type="button" class="copy">Copy</button></div></div></section>
+}</code></pre><button type="button" class="copy" aria-live="polite">Copy</button></div></div></section>
 </main>
 
 <footer class="foot">
-  <a href="/">← Edson Araujo</a>
-  <span>CAV-MAE Sync · Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment</span>
+  <a href="https://edsonroteia.github.io/">← Edson Araujo</a>
+  <a href="#top">Back to top ↑</a>
 </footer>
+
+<dialog aria-labelledby="figure-title">
+  <header><h2 id="figure-title">CAV-MAE Sync</h2><form method="dialog"><button type="submit" aria-label="Close diagram" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></form></header>
+  <div class="canvas" tabindex="0" role="region" aria-label="Enlarged method diagram"></div>
+  <p></p>
+</dialog>
 
 <script>window.FIGS_IMG = './static/images/figs/';</script>
 <script src="./static/js/figs.js"></script>

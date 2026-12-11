@@ -1,50 +1,60 @@
-// Project page: theme (shared with the homepage), the schematic, BibTeX copy, section highlight.
+// The project pages share the homepage's theme preference.
 (() => {
   const root = document.documentElement;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  document.querySelector('.theme')?.addEventListener('click', () => {
+  const theme = document.querySelector('.theme');
+  theme.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+  theme.addEventListener('click', () => {
     const t = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = t;
+    theme.setAttribute('aria-pressed', t === 'dark');
     try { localStorage.setItem('nl-theme', t); } catch (e) {}
   });
 
-  // the schematic draws itself the first time it scrolls into view
-  document.querySelectorAll('.fig[data-fig]').forEach((el) => {
-    if (!window.FIGS) return;
-    el.innerHTML = window.FIGS(el.dataset.fig);
-    if (still || !('IntersectionObserver' in window)) return;
-    el.classList.add('wait');
-    const io = new IntersectionObserver((es) => {
-      if (!es[0].isIntersecting) return;
-      io.disconnect();
-      el.classList.remove('wait');
-      el.classList.add('build');
-    }, { threshold: 0.35 });
-    io.observe(el);
+  const diagram = document.querySelector('.fig');
+  const dialog = document.querySelector('dialog');
+  const canvas = dialog.querySelector('.canvas');
+  diagram.innerHTML = window.FIGS(diagram.dataset.fig);
+  dialog.querySelector('p').textContent = document.querySelector('.glance figcaption').textContent;
+  document.querySelector('.zoom').addEventListener('click', () => {
+    canvas.replaceChildren(diagram.firstElementChild.cloneNode(true));
+    dialog.showModal();
+    canvas.scrollLeft = 0;
+  });
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => canvas.replaceChildren());
+
+  const copy = document.querySelector('.copy');
+  const code = document.querySelector('.bib code');
+  let reset;
+  copy.addEventListener('click', async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copied = true;
+    } catch {
+      const selection = getSelection();
+      selection.selectAllChildren(code);
+      try { copied = document.execCommand('copy'); } catch {}
+      if (copied) selection.removeAllRanges();
+    }
+    copy.textContent = copied ? 'Copied' : 'Text selected';
+    copy.classList.toggle('done', copied);
+    clearTimeout(reset);
+    reset = setTimeout(() => { copy.textContent = 'Copy'; copy.classList.remove('done'); }, 1800);
   });
 
-  document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', async () => {
-    const code = b.parentElement.querySelector('code').textContent;
-    try { await navigator.clipboard.writeText(code); } catch (e) {
-      const r = document.createRange(); r.selectNodeContents(b.parentElement.querySelector('code'));
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
-    }
-    b.textContent = 'Copied'; b.classList.add('done');
-    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
-  }));
-
-  // top bar: hairline once scrolled; mark the section in view
-  const bar = document.querySelector('.bar');
-  const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const links = [...document.querySelectorAll('.toc a')];
-  const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if ('IntersectionObserver' in window && secs.length) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
-    }), { rootMargin: '-40% 0px -55% 0px' });
-    secs.forEach((s) => io.observe(s));
+  const nav = [...document.querySelectorAll('.toc a')];
+  const sections = nav.map(a => document.querySelector(a.hash));
+  let active;
+  function highlight() {
+    const bottom = scrollY + innerHeight >= root.scrollHeight - 2;
+    const i = bottom ? sections.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= 110);
+    if (i === active) return;
+    nav[active]?.removeAttribute('aria-current');
+    nav[i]?.setAttribute('aria-current', 'location');
+    active = i;
   }
+  addEventListener('scroll', highlight, { passive: true });
+  addEventListener('resize', highlight);
+  highlight();
 })();
