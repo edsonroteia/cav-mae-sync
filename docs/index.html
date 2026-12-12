@@ -4,13 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment</title>
-<meta name="description" content="CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment">
-<meta name="keywords" content="Audio-Visual Learning, Self-Supervised Learning, Masked Autoencoders, Contrastive Learning">
-<meta property="og:title" content="CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment">
-<meta property="og:type" content="website">
+<meta name="description" content="CAV-MAE Sync pairs short audio segments with individual video frames to learn when sounds occur and where their sources appear in a scene.">
 <link rel="canonical" href="https://edsonroteia.github.io/cav-mae-sync/">
+<meta name="citation_title" content="CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment">
+<meta name="citation_author" content="Edson Araujo">
+<meta name="citation_author" content="Andrew Rouditchenko">
+<meta name="citation_author" content="Yuan Gong">
+<meta name="citation_author" content="Saurabhchand Bhati">
+<meta name="citation_author" content="Samuel Thomas">
+<meta name="citation_author" content="Brian Kingsbury">
+<meta name="citation_author" content="Leonid Karlinsky">
+<meta name="citation_author" content="Rogerio Feris">
+<meta name="citation_author" content="James R. Glass">
+<meta name="citation_author" content="Hilde Kuehne">
+<meta name="citation_publication_date" content="2025">
+<meta name="citation_doi" content="10.1109/CVPR52734.2025.01751">
+<meta name="citation_arxiv_id" content="2505.01237">
+<meta name="citation_conference_title" content="IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)">
+<meta name="citation_firstpage" content="18794">
+<meta name="citation_lastpage" content="18803">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Edson Araujo">
+<meta property="og:title" content="CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment">
+<meta property="og:description" content="CAV-MAE Sync pairs short audio segments with individual video frames to learn when sounds occur and where their sources appear in a scene.">
 <meta property="og:url" content="https://edsonroteia.github.io/cav-mae-sync/">
-<meta property="og:image" content="https://edsonroteia.github.io/cav-mae-sync/static/images/page1.webp">
+<meta property="og:image" content="https://edsonroteia.github.io/cav-mae-sync/static/images/method_v6.3.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2794">
+<meta property="og:image:height" content="1196">
+<meta property="og:image:alt" content="CAV-MAE Sync aligns audio segments and video frames using parallel encoders and separate tokens for contrastive learning and reconstruction.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment">
+<meta name="twitter:description" content="CAV-MAE Sync pairs short audio segments with individual video frames to learn when sounds occur and where their sources appear in a scene.">
+<meta name="twitter:image" content="https://edsonroteia.github.io/cav-mae-sync/static/images/method_v6.3.png">
+<meta name="twitter:image:alt" content="CAV-MAE Sync aligns audio segments and video frames using parallel encoders and separate tokens for contrastive learning and reconstruction.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://edsonroteia.github.io/cav-mae-sync/#paper",
+  "url": "https://edsonroteia.github.io/cav-mae-sync/",
+  "name": "CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment",
+  "headline": "CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment",
+  "description": "CAV-MAE Sync pairs short audio segments with individual video frames to learn when sounds occur and where their sources appear in a scene.",
+  "datePublished": "2025-06",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Edson Araujo",
+      "@id": "https://edsonroteia.github.io/#person",
+      "url": "https://edsonroteia.github.io/"
+    },
+    {
+      "@type": "Person",
+      "name": "Andrew Rouditchenko"
+    },
+    {
+      "@type": "Person",
+      "name": "Yuan Gong"
+    },
+    {
+      "@type": "Person",
+      "name": "Saurabhchand Bhati"
+    },
+    {
+      "@type": "Person",
+      "name": "Samuel Thomas"
+    },
+    {
+      "@type": "Person",
+      "name": "Brian Kingsbury"
+    },
+    {
+      "@type": "Person",
+      "name": "Leonid Karlinsky"
+    },
+    {
+      "@type": "Person",
+      "name": "Rogerio Feris"
+    },
+    {
+      "@type": "Person",
+      "name": "James R. Glass"
+    },
+    {
+      "@type": "Person",
+      "name": "Hilde Kuehne"
+    }
+  ],
+  "image": "https://edsonroteia.github.io/cav-mae-sync/static/images/method_v6.3.png",
+  "identifier": "https://doi.org/10.1109/CVPR52734.2025.01751",
+  "sameAs": "https://arxiv.org/abs/2505.01237",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://arxiv.org/pdf/2505.01237",
+    "encodingFormat": "application/pdf"
+  },
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  "pageStart": "18794",
+  "pageEnd": "18803"
+}
+</script>
 <link rel="icon" href="https://edsonroteia.github.io/favicon.svg">
 <link rel="preload" href="./static/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./static/css/site.css">
@@ -39,9 +136,9 @@
       <div class="title">
         <p class="kicker"><span class="v">CVPR 2025</span><span>Audio-visual learning</span></p>
         <h1>CAV-MAE Sync<small>Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment</small></h1>
-        <a class="sheet" href="https://arxiv.org/pdf/2505.01237" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1294" decoding="async"><span class="sheet__tag">PDF</span></span></a>
+        <a class="sheet" href="https://arxiv.org/pdf/2505.01237" aria-label="First page of the paper (PDF)"><span class="sheet__pg"><img src="./static/images/page1.webp" alt="" width="1000" height="1295" decoding="async"><span class="sheet__tag">PDF</span></span></a>
       </div>
-      <p class="au"><a href="https://www.linkedin.com/in/edsonroteia/" class="me">Edson Araujo</a><sup>1</sup>, <a href="https://people.csail.mit.edu/roudi/">Andrew Rouditchenko</a><sup>2</sup>, <a href="https://yuangongnd.github.io/">Yuan Gong</a><sup>2</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://scholar.google.com/citations?user=WbO7tjYAAAAJ&amp;hl=en">Leonid Karlinsky</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>1,4,5</sup></p>
+      <p class="au citation_author"><a href="https://www.linkedin.com/in/edsonroteia/" class="me">Edson Araujo</a><sup>1</sup>, <a href="https://people.csail.mit.edu/roudi/">Andrew Rouditchenko</a><sup>2</sup>, <a href="https://yuangongnd.github.io/">Yuan Gong</a><sup>2</sup>, <a href="https://www.csail.mit.edu/person/saurabhchand-bhati">Saurabhchand Bhati</a><sup>2</sup>, <a href="https://research.ibm.com/people/samuel-thomas">Samuel Thomas</a><sup>3</sup>, <a href="https://scholar.google.com/citations?user=E_loSC8AAAAJ">Brian Kingsbury</a><sup>3</sup>, <a href="https://scholar.google.com/citations?user=WbO7tjYAAAAJ&amp;hl=en">Leonid Karlinsky</a><sup>3</sup>, <a href="https://research.ibm.com/people/rogerio-feris">Rogerio Feris</a><sup>3,4</sup>, <a href="https://www.csail.mit.edu/person/jim-glass">James R. Glass</a><sup>2</sup>, <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>1,4,5</sup></p>
       <p class="aff"><span><sup>1</sup>Goethe University Frankfurt</span><span><sup>2</sup>MIT</span><span><sup>3</sup>IBM Research</span><span><sup>4</sup>MIT-IBM Watson AI Lab</span><span><sup>5</sup>Tübingen AI Center/University of Tübingen</span></p>
       <div class="acts">
         <a href="https://arxiv.org/abs/2505.01237" class="primary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>arXiv</a>
@@ -66,8 +163,8 @@
 <section class="sec" id="abstract"><h2>Abstract</h2><div class="sec__body"><div class="duo"><div class="prose"><p> Recent advances in audio-visual learning have shown promising results in learning representations across modalities. However, most approaches rely on global audio representations that fail to capture fine-grained temporal correspondences with visual frames. Additionally, existing methods often struggle with conflicting optimization objectives when trying to jointly learn reconstruction and cross-modal alignment. </p>
 <p> In this work, we propose CAV-MAE Sync as a simple yet effective extension of the original CAV-MAE framework for self-supervised audio-visual learning. We address three key challenges: </p>
 <ul> <li>First, we tackle the granularity mismatch between modalities by treating audio as a temporal sequence aligned with video frames, rather than using global representations.</li> <li>Second, we resolve conflicting optimization goals by separating contrastive and reconstruction objectives through dedicated global tokens.</li> <li>Third, we improve spatial localization by introducing learnable register tokens that reduce the semantic load on patch tokens.</li> </ul>
-<p> We evaluate the proposed approach on AudioSet, VGG Sound, and the ADE20K Sound dataset on zero-shot retrieval, classification, and localization tasks demonstrating state-of-the-art performance and outperforming more complex architectures. </p></div><figure class="plate plate--side"><a class="plate__img" href="./static/images/teaser_v8.png" aria-label="Open full size"><img src="./static/images/teaser_v8.webp" alt="Teaser figure" width="1689" height="1624" loading="lazy" decoding="async"></a><figcaption>By representing audio with multiple finer-grained representations aligned with individual video frames, CAV-MAE Sync improves the precision of audio-visual alignment.</figcaption></figure></div></div></section>
-<section class="sec" id="method"><h2>Method</h2><div class="sec__body"><figure class="plate"><a class="plate__img" href="./static/images/method_v6.3.png" aria-label="Open full size"><img src="./static/images/method_v6.3.webp" alt="Method overview" width="2400" height="1028" loading="lazy" decoding="async"></a><figcaption>Our model processes video frames and audio segments in parallel through separate encoders <i>E</i><sub>a</sub> and <i>E</i><sub>v</sub>, with the audio encoder <i>E</i><sub>a</sub> operating on finer temporal granularity to better align with visual frames. Both modalities interact through the Joint Layer <i>L</i> and the Joint Decoder <i>D</i>.</figcaption></figure></div></section>
+<p> We evaluate the proposed approach on AudioSet, VGG Sound, and the ADE20K Sound dataset on zero-shot retrieval, classification, and localization tasks demonstrating state-of-the-art performance and outperforming more complex architectures. </p></div><figure class="plate plate--side"><a class="plate__img" href="./static/images/teaser_v8.png" aria-label="Open full size"><img src="./static/images/teaser_v8.webp" alt="CAV-MAE Sync pairs each video frame with a short audio segment instead of one audio representation for the entire clip." width="1689" height="1624" loading="lazy" decoding="async"></a><figcaption>By representing audio with multiple finer-grained representations aligned with individual video frames, CAV-MAE Sync improves the precision of audio-visual alignment.</figcaption></figure></div></div></section>
+<section class="sec" id="method"><h2>Method</h2><div class="sec__body"><figure class="plate"><a class="plate__img" href="./static/images/method_v6.3.png" aria-label="Open full size"><img src="./static/images/method_v6.3.webp" alt="CAV-MAE Sync aligns audio segments and video frames using parallel encoders and separate tokens for contrastive learning and reconstruction." width="2400" height="1028" loading="lazy" decoding="async"></a><figcaption>Our model processes video frames and audio segments in parallel through separate encoders <i>E</i><sub>a</sub> and <i>E</i><sub>v</sub>, with the audio encoder <i>E</i><sub>a</sub> operating on finer temporal granularity to better align with visual frames. Both modalities interact through the Joint Layer <i>L</i> and the Joint Decoder <i>D</i>.</figcaption></figure></div></section>
 <section class="sec" id="results"><h2>Results</h2><div class="sec__body"><h3>Zero-shot retrieval</h3><div class="tbl" tabindex="0" role="region" aria-label="Zero-shot retrieval"><table>
   <thead>
     <tr>
@@ -212,6 +309,8 @@
   title={CAV-MAE Sync: Improving Contrastive Audio-Visual Mask Autoencoders via Fine-Grained Alignment},
   author={Edson Araujo and Andrew Rouditchenko and Yuan Gong and Saurabhchand Bhati and Samuel Thomas and Brian Kingsbury and Leonid Karlinsky and Rogerio Feris and James R. Glass and Hilde Kuehne},
   booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages={18794--18803},
+  doi={10.1109/CVPR52734.2025.01751},
   year={2025}
 }</code></pre><button type="button" class="copy" aria-live="polite">Copy</button></div></div></section>
 </main>
